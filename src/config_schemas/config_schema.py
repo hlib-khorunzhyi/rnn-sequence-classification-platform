@@ -8,7 +8,7 @@ from config_schemas import (
     dvc_config_schema,
     tokenizer_training_token_schema,
 )
-from config_schemas.infrastructure import gcp_schema
+from config_schemas.infrastructure import infrastructure_configs
 
 
 @dataclass
@@ -19,8 +19,10 @@ class Config:
     process_data: data_processing_config_schema.DataProcessingConfig = field(
         default_factory=data_processing_config_schema.DataProcessingConfig
     )
-    infrastructure: gcp_schema.GCPConfig = field(default_factory=gcp_schema.GCPConfig)
-
+    infrastructure: infrastructure_configs.InfrastructureConfig = field(
+        default_factory=infrastructure_configs.InfrastructureConfig
+    )
+    
     train_tokenizer: tokenizer_training_token_schema.TokenaizerTrainingConfig = field(
         default_factory=tokenizer_training_token_schema.TokenaizerTrainingConfig
     )
@@ -29,8 +31,8 @@ class Config:
 def setup_config() -> None:
     dvc_config_schema.setup_config()
     data_processing_config_schema.setup_config()
-    gcp_schema.setup_config()
     tokenizer_training_token_schema.setup_config()
+    infrastructure_configs.setup_config()
 
     cs = ConfigStore.instance()
     cs.store(name="config_schema", node=Config)

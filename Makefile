@@ -1,6 +1,10 @@
 # Make all targets .PHONY
 .PHONY: $(shell sed -n -e ' /^$$/ { n ; /^[^ .\#][^ ]*:/ { s/:.*$$// ; p ; } ; }' $(MAKEFILE_LIST))
 
+include .envs/.postgres
+include .envs/.mlflow-common
+include .envs/.mlflow-dev
+
 SHELL = /usr/bin/env bash
 USER_NAME = $(shell whoami)
 USER_ID = $(shell id -u)
@@ -13,12 +17,25 @@ else
 	DOCKER_COMPOSE_COMMAND = docker compose
 endif
 
-SERVICE_NAME = app
-CONTAINER_NAME = rnn-sequence-classification-platform-container
+PROD_SERVICE_NAME = app-prod
+PROD_CONTAINER_NAME = rnn-sequence-classification-prod-container
+
+ifeq (, m $(shell which nvidia-smi))
+	PROFILE = ci
+	CONTAINER_NAME = rnn-sequence-classification-ci-container
+	SERVICE_NAME = app-ci
+else
+	PROFILE = dev
+	CONTAINER_NAME = rnn-sequence-classification-dev-container
+	SERVICE_NAME = app-dev
+endif
 
 DIRS_TO_VALIDATE = src
 DOCKER_COMPOSE_RUN = $(DOCKER_COMPOSE_COMMAND) run --rm $(SERVICE_NAME)
 DOCKER_COMPOSE_EXEC = $(DOCKER_COMPOSE_COMMAND) exec $(SERVICE_NAME)
+DOCKER_COMPOSE_RUN_PROD = $(DOCKER_COMPOSE_COMMAND) run --rm $(PROD_SERVICE_NAME)
+DOCKER_COMPOSE_EXEC_PROD = $(DOCKER_COMPOSE_COMMAND) exec $(PROD_SERVICE_NAME)
+
 
 LOCAL_DOCKER_IMAGE_NAME = rnn-sequence-classification-platform
 GCP_DOCKER_IMAGE_NAME = europe-west4-docker.pkg.dev/project-0aa8e71e-af82-45b5-a31/rnn-sequence-classification-platform/data-processing
@@ -37,7 +54,7 @@ generate-final-config: up guard-CONFIG_NAME
 
 ## Generate final main config.
 generate-main-config: up
-	$(DOCKER_COMPOSE_EXEC) python ./src/generate_final_config.py --config-name config --overrides process_data.docker_image_name=$(GCP_DOCKER_IMAGE_NAME) process_data.docker_image_tag=$(GCP_DOCKER_IMAGE_TAG) $(OVERRIDES)
+	$(DOCKER_COMPOSE_EXEC) python ./src/generate_final_config.py --config-name config process_data.docker_image_name=$(GCP_DOCKER_IMAGE_NAME) process_data.docker_image_tag=$(GCP_DOCKER_IMAGE_TAG) $(OVERRIDES)
 
 ## Version data
 version-data: up
@@ -58,6 +75,14 @@ train-tokenizer: generate-main-config push
 ## Train the tokenizer locally
 local-train-tokenizer: generate-main-config
 	$(DOCKER_COMPOSE_EXEC) python ./src/train_tokenizer.py
+
+## Train the tokenizer
+run-task: generate-main-config push
+	$(DOCKER_COMPOSE_EXEC) python ./src/run_task.py --config_name config --overrides process_data.docker_image_name=$(GCP_DOCKER_IMAGE_NAME) process_data.docker_image_tag=$(GCP_DOCKER_IMAGE_TAG)
+
+## Train the tokenizer locally
+local-run-task: generate-main-config
+	$(DOCKER_COMPOSE_EXEC) python ./src/run_task.py
 
 ## Push docker image to GCP artifact registery
 push: build
@@ -124,11 +149,14 @@ lock-dependencies: build-for-dependencies
 
 ## Starts docker container using "docker-compose up -d"
 up:
-	$(DOCKER_COMPOSE_COMMAND) up -d
+ifeq (, $(shell docker ps -a | grep $(CONTAINER_NAME)))
+	@make down
+endif
+	$(DOCKER_COMPOSE_COMMAND) --profile $(PROFILE) up -d --remove-orphans
 
 ## docker-compose down
 down:
-	$(DOCKER_COMPOSE_COMMAND) down
+	$(DOCKER_COMPOSE_COMMAND) --profile $(PROFILE) down
 
 ## Open an interactive shell in docker container
 exec-in: up
