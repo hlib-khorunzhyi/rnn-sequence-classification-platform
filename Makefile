@@ -18,15 +18,15 @@ else
 endif
 
 PROD_SERVICE_NAME = app-prod
-PROD_CONTAINER_NAME = rnn-sequence-classification-prod-container
+PROD_CONTAINER_NAME = rnn-sequence-classification-platform-prod-container
 
 ifeq (, m $(shell which nvidia-smi))
 	PROFILE = ci
-	CONTAINER_NAME = rnn-sequence-classification-ci-container
+	CONTAINER_NAME = rnn-sequence-classification-platform-ci-container
 	SERVICE_NAME = app-ci
 else
 	PROFILE = dev
-	CONTAINER_NAME = rnn-sequence-classification-dev-container
+	CONTAINER_NAME = nn-sequence-classification-platform-dev-container
 	SERVICE_NAME = app-dev
 endif
 
@@ -163,3 +163,5 @@ exec-in: up
 	docker exec -it $(CONTAINER_NAME) bash
 
 
+test-name:
+	echo $(CONTAINER_NAME)
