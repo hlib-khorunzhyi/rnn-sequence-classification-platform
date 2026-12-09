@@ -21,7 +21,7 @@ class TextClassificationDataModuleConfig(DataModuleConfig):
     train_df_path: str = MISSING
     dev_df_path: str = MISSING
     test_df_path: str = MISSING
-    tranformation: Any = MISSING
+    transformation: Any = MISSING
     text_column_name: str = "cleaned_text"
     label_column_name: str = "label"
 
@@ -31,5 +31,5 @@ def setup_config() -> None:
     cs.store(
         name="text_classification_data_module_schema",
         group="tasks/data_module",
-        node=TextClassificationDataModuleConfig
+        node=TextClassificationDataModuleConfig,
     )

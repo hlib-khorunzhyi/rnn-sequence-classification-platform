@@ -2,11 +2,11 @@ from collections.abc import Callable
 from typing import Any
 
 from torch import Tensor
-from ligtning import LightningDataModule
+from lightning import LightningDataModule
 from torch.utils.data import BatchSampler, DataLoader, Dataset, Sampler, default_collate
 from transformers import BatchEncoding
 
-from data_modules.dastasets import TextClassificationDataset
+from data_modules.datasets import TextClassificationDataset
 
 
 class DataModule(LightningDataModule):
@@ -55,7 +55,7 @@ class TextClassificationDataModule(DataModule):
         train_df_path: str,
         dev_df_path: str,
         test_df_path: str,
-        tranformation: Any,
+        transformation: Any,
         text_column_name: str,
         label_column_name: str,
         batch_size: int,
@@ -73,7 +73,7 @@ class TextClassificationDataModule(DataModule):
             batch: list[tuple[str, int]],
         ) -> tuple[BatchEncoding, Tensor]:
             texts, labels = default_collate(batch)
-            encodings = tranformation(texts)
+            encodings = transformation(texts)
             return encodings, labels
 
         super().__init__(
@@ -82,7 +82,7 @@ class TextClassificationDataModule(DataModule):
             sampler=sampler,
             batch_sampler=batch_sampler,
             num_workers=num_workers,
-            collate_fn=tokenization_collate_fn,
+            collate_fn=tokenization_collate_fn if collate_fn is None else collate_fn,
             pin_memory=pin_memory,
             drop_last=drop_last,
             persistent_workers=persistent_workers,
@@ -91,7 +91,7 @@ class TextClassificationDataModule(DataModule):
         self.train_df_path = train_df_path
         self.dev_df_path = dev_df_path
         self.test_df_path = test_df_path
-        self.tranformation = tranformation
+        self.transformation = transformation
 
         self.text_column_name = text_column_name
         self.label_column_name = label_column_name
