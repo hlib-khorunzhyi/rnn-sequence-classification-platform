@@ -6,7 +6,8 @@ from lightning import LightningDataModule
 from torch.utils.data import BatchSampler, DataLoader, Dataset, Sampler, default_collate
 from transformers import BatchEncoding
 
-from data_modules.datasets import TextClassificationDataset
+from src.data_modules.datasets import TextClassificationDataset
+from src.data_modules.transformations import HuggingFaceTokenizationTransformation
 
 
 class DataModule(LightningDataModule):
@@ -55,7 +56,7 @@ class TextClassificationDataModule(DataModule):
         train_df_path: str,
         dev_df_path: str,
         test_df_path: str,
-        transformation: Any,
+        transformation: HuggingFaceTokenizationTransformation,
         text_column_name: str,
         label_column_name: str,
         batch_size: int,
@@ -66,7 +67,7 @@ class TextClassificationDataModule(DataModule):
         collate_fn: Callable[[Any], Any] | None = None,
         pin_memory: bool = False,
         drop_last: bool = False,
-        persistent_workers: bool = False
+        persistent_workers: bool = False,
     ) -> None:
 
         def tokenization_collate_fn(

@@ -3,6 +3,8 @@ from hydra.core.config_store import ConfigStore
 from dataclasses import dataclass
 from omegaconf import MISSING
 
+from src.config_schemas.data_modules import transformations_schema
+
 
 @dataclass
 class DataModuleConfig:
@@ -27,6 +29,8 @@ class TextClassificationDataModuleConfig(DataModuleConfig):
 
 
 def setup_config() -> None:
+    transformations_schema.setup_config()
+
     cs = ConfigStore.instance()
     cs.store(
         name="text_classification_data_module_schema",
