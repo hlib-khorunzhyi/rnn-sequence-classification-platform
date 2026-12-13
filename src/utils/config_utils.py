@@ -4,10 +4,10 @@ import logging
 import logging.config
 import os
 import pickle
+import sys
 from collections.abc import Callable
 from dataclasses import asdict
 from io import BytesIO, StringIO
-import sys
 from typing import Any, TypeVar
 
 import hydra
@@ -119,14 +119,16 @@ def save_config_as_yaml(config: Any, save_path: str) -> None:
     config_header = load_config_header()
     text_io.write(config_header)
     text_io.write("\n")
-    
+
     OmegaConf.save(config, text_io, resolve=True)
     with open_file(save_path, "w") as f:
         f.write(text_io.getvalue())
 
 
 def load_config_header() -> str:
-    with open("./src/configs/automatically_generated/full_config_header.yaml", "r") as f:
+    with open(
+        "./src/configs/automatically_generated/full_config_header.yaml", "r"
+    ) as f:
         return f.read()
 
 

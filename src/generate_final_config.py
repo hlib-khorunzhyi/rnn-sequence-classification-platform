@@ -17,7 +17,11 @@ if TYPE_CHECKING:
 
 @get_config(config_path="../configs", config_name="config")
 def generate_final_config(config: "Config") -> None:
-    with activate_mlflow(config.infrastructure.mlflow.experiment_name, run_id=config.infrastructure.mlflow.run_id, run_name=config.infrastructure.mlflow.run_name) as run:
+    with activate_mlflow(
+        config.infrastructure.mlflow.experiment_name,
+        run_id=config.infrastructure.mlflow.run_id,
+        run_name=config.infrastructure.mlflow.run_name,
+    ) as run:
         run_id: str = run.info.run_id
         experiment_id: str = run.info.experiment_id
         artifact_uri: str = run.info.artifact_uri

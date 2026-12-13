@@ -10,7 +10,7 @@ from src.config_schemas import (
     tokenizer_training_token_schema,
 )
 from src.config_schemas.infrastructure import infrastructure_configs
-from config_schemas.data_modules import transformations_schema
+
 
 @dataclass
 class Config:
@@ -23,7 +23,7 @@ class Config:
     infrastructure: infrastructure_configs.InfrastructureConfig = field(
         default_factory=infrastructure_configs.InfrastructureConfig
     )
-    
+
     train_tokenizer: tokenizer_training_token_schema.TokenaizerTrainingConfig = field(
         default_factory=tokenizer_training_token_schema.TokenaizerTrainingConfig
     )

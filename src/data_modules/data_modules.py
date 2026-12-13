@@ -1,8 +1,8 @@
 from collections.abc import Callable
 from typing import Any
 
-from torch import Tensor
 from lightning import LightningDataModule
+from torch import Tensor
 from torch.utils.data import BatchSampler, DataLoader, Dataset, Sampler, default_collate
 from transformers import BatchEncoding
 

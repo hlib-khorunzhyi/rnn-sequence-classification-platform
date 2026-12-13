@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 
-from omegaconf import SI
 from hydra.core.config_store import ConfigStore
+from omegaconf import SI
 
 # from configs.infrastructure.instance_group_creator_configs import (
 #     InstanceGroupCreatorConfig,

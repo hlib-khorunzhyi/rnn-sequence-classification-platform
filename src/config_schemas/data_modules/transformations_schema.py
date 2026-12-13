@@ -1,6 +1,7 @@
-from omegaconf import MISSING
 from dataclasses import dataclass
+
 from hydra.core.config_store import ConfigStore
+from omegaconf import MISSING
 
 
 @dataclass
@@ -20,5 +21,5 @@ def setup_config() -> None:
     cs.store(
         name="hugging_face_tokenizetion_transformation_schema",
         group="tasks/data_module/transformation",
-        node=HuggingFaceTokenizationTranformaitonConfig
+        node=HuggingFaceTokenizationTranformaitonConfig,
     )

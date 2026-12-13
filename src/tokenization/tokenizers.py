@@ -1,8 +1,7 @@
+import os
 from abc import ABC, abstractmethod  # noqa: I001
 from tempfile import TemporaryDirectory
-import os
 
-from transformers import PreTrainedTokenizerFast
 from tokenizers import Tokenizer
 from tokenizers.decoders import Decoder
 from tokenizers.models import Model
@@ -20,6 +19,7 @@ from tokenizers.trainers import (
     WordLevelTrainer,
     WordPieceTrainer,
 )
+from transformers import PreTrainedTokenizerFast
 
 from utils.io_utils import copy_dir
 
