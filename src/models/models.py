@@ -1,12 +1,12 @@
-from torch import nn, Tensor
+from torch import Tensor, nn
 from transformers import BatchEncoding
 
 from src.models.adapters import Adapter
-from src.models.heads import Head
 from src.models.backbones import Backbone
+from src.models.heads import Head
 
 
-class Model(nn.MOdule):
+class Model(nn.Module):
     pass
 
 
@@ -22,8 +22,8 @@ class BinaryTestClassificationModel(Model):
         self.head = head
 
     def forward(self, encoding: BatchEncoding) -> Tensor:
-        output = self.backbone(encoding)
+        output: Tensor = self.backbone(encoding)
         if self.adapter is not None:
             output = self.adapter(output)
         output = self.head(output)
-        return output
+        return output  # ignore[no-any-return]
