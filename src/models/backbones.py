@@ -12,7 +12,9 @@ class Backbone(nn.Module):
 
 
 class HuggingFaceBackbone(Backbone):
-    def __init__(self, pretrained_model_name_or_path: str, pretrained: bool = False) -> None:
+    def __init__(
+        self, pretrained_model_name_or_path: str, pretrained: bool = False
+    ) -> None:
         super().__init__()
 
         self.backbone = self.get_backbone(pretrained_model_name_or_path, pretrained)
@@ -21,14 +23,13 @@ class HuggingFaceBackbone(Backbone):
         output: BaseModelOutputWithPooling = self.backbone(**encodings)
         return output
 
-    def get_backbone(self, pretrained_model_name_or_path: str, pretrained: bool) -> nn.Module:
+    def get_backbone(
+        self, pretrained_model_name_or_path: str, pretrained: bool
+    ) -> nn.Module:
         path = translate_gcs_dir_to_local(pretrained_model_name_or_path)
         config = AutoConfig.from_pretrained(path)
         if pretrained:
             backbone: nn.Module = AutoModel.from_pretrained(path, config=config)
         else:
-            backbone = cast(
-                nn.Module,
-                cast(Any, AutoModel).from_config(config)
-            )
+            backbone = cast(nn.Module, cast(Any, AutoModel).from_config(config))
         return backbone
