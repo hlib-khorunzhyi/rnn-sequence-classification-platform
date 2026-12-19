@@ -10,7 +10,7 @@ class Model(nn.Module):
     pass
 
 
-class BinaryTestClassificationModel(Model):
+class BinaryTextClassificationModel(Model):
     def __init__(
             self,
             backbone: Backbone,

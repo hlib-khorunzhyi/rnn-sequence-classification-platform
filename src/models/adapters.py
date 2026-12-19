@@ -133,7 +133,7 @@ class MLPLayer(Adapter):
         return output
 
 
-class NLPWithPooling(Adapter):
+class MLPWithPooling(Adapter):
     def __init__(
         self,
         output_feature_sizes: list[int],
