@@ -37,7 +37,13 @@ class TrainingLightningModule(LightningModule):
 
     def configure_optimizers(
         self,
-    ) -> Optimizer | tuple[Sequence[Optimizer], Sequence[LRScheduler | ReduceLROnPlateau | LRSchedulerConfig]]:
+    ) -> (
+        Optimizer
+        | tuple[
+            Sequence[Optimizer],
+            Sequence[LRScheduler | ReduceLROnPlateau | LRSchedulerConfig],
+        ]
+    ):
         optimizer = self.partial_optimizer(self.parameters())
 
         if self.scheduler is not None:

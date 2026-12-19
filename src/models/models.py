@@ -12,10 +12,7 @@ class Model(nn.Module):
 
 class BinaryTextClassificationModel(Model):
     def __init__(
-            self,
-            backbone: Backbone,
-            head: Head,
-            adapter: Adapter | None = None
+        self, backbone: Backbone, head: Head, adapter: Adapter | None = None
     ) -> None:
         self.backbone = backbone
         self.adapter = adapter

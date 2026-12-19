@@ -18,7 +18,7 @@ from src.training.schedulers import LightningScheduler
 from src.utils.torch_utils import plot_confusion_matrix
 
 
-class BinaryTextClassificationLightningMOdule(TrainingLightningModule):
+class BinaryTextClassificationTrainingLightningModule(TrainingLightningModule):
     def __init__(
         self,
         model: Model,

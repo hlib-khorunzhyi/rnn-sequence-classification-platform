@@ -8,9 +8,7 @@ class Head(nn.Module):
 class SigmoidHead(Head):
     def __init__(self, in_fetures: int, out_features: int) -> None:
         super().__init__()
-        self.head = nn.Sequential(
-            nn.Linear(in_fetures, out_features), nn.Sigmoid()
-        )
+        self.head = nn.Sequential(nn.Linear(in_fetures, out_features), nn.Sigmoid())
 
     def forward(self, x: Tensor) -> Tensor:
         output: Tensor = self.head(x)

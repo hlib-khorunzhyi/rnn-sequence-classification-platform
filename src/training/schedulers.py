@@ -34,14 +34,18 @@ class LightningScheduler(ABC):
 
     @abstractmethod
     def configure_scheduler(
-        self, optimizer: Optimizer, estimated_stepping_batches: int | float  # noqa: PYI041
+        self,
+        optimizer: Optimizer,
+        estimated_stepping_batches: int | float,  # noqa: PYI041
     ) -> LRSchedulerConfig:
         ...
 
 
 class CommonLightningScheduler(LightningScheduler):
     def configure_scheduler(
-        self, optimizer: Optimizer, estimated_stepping_batches: int | float  # noqa: PYI041
+        self,
+        optimizer: Optimizer,
+        estimated_stepping_batches: int | float,  # noqa: PYI041
     ) -> LRSchedulerConfig:
         config: LRSchedulerConfig = LRSchedulerConfig(
             scheduler=self.scheduler(optimizer, estimated_stepping_batches),
