@@ -42,6 +42,9 @@ dependencies = [
     # Experiment tracking
     "mlflow>=3.18.0",
 
+    # Data visualisation
+    "matplotlib>=3.11.2", 
+
     # Database
     "psycopg[binary]>=3.3.9,<4.0.0",
 
