@@ -56,8 +56,12 @@ class TrainingLightningModule(LightningModule):
 
     @abstractmethod
     def training_step(self, batch: Any, batch_indes: int) -> Tensor:
-        ...
+        ...  # fmt: skip
 
     @abstractmethod
     def validation_step(self, batch: Any, batch_ind: int) -> Tensor:
-        ...
+        ...  # fmt: skip
+
+    @abstractmethod
+    def get_transformation(self) -> Transformation:
+        ...  # fmt: skip

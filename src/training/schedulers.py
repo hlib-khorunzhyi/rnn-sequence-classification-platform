@@ -12,7 +12,7 @@ class PartialSchedulerType(Protocol):
         optimizer: Optimizer,
         estimated_stepping_batches: int | float | None = None,  # noqa: PYI041
     ) -> LRScheduler | ReduceLROnPlateau:
-        ...
+        ...  # fmt: skip
 
 
 class LightningScheduler(ABC):
@@ -38,7 +38,7 @@ class LightningScheduler(ABC):
         optimizer: Optimizer,
         estimated_stepping_batches: int | float,  # noqa: PYI041
     ) -> LRSchedulerConfig:
-        ...
+        ...  # fmt: skip
 
 
 class CommonLightningScheduler(LightningScheduler):
