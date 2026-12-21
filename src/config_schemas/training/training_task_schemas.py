@@ -31,5 +31,5 @@ def setup_config() -> None:
     cs.store(
         name="common_training_task_schema",
         group="tasks",
-        node=TrainingTaskConfig,
+        node=CommonTrainingTaskConfig,
     )

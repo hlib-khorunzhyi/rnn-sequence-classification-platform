@@ -105,7 +105,7 @@ class WhitespacePreTokenizerConfig(PreTokenizerConfig):
 
 @dataclass
 class WhitespaceSplit(PreTokenizerConfig):
-    _taget_: str = "tokenizers.pre_tokenizers.WhitespaceSplit"
+    _target_: str = "tokenizers.pre_tokenizers.WhitespaceSplit"
 
 
 def setup_config() -> None:
@@ -174,5 +174,5 @@ def setup_config() -> None:
     cs.store(
         group="tokenization/pre_tokenizer",
         name="whitespace_split_pre_tokenizer_schema",
-        node=WhitespacePreTokenizerConfig,
+        node=WhitespaceSplit,
     )

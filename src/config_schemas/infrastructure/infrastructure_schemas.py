@@ -46,5 +46,5 @@ class InfrastructureConfig:
 def setup_config() -> None:
     cs = ConfigStore.instance()
     cs.store(
-        name="infrastructure_schema", group="infrastrucre", node=InfrastructureConfig
+        name="infrastructure_schema", group="infrastructure", node=InfrastructureConfig
     )

@@ -63,6 +63,6 @@ def setup_config() -> None:
     cs = ConfigStore.instance()
     cs.store(
         name="trainer_schema",
-        group="tassks/trainer",
+        group="tasks/trainer",
         node=TrainerConfig,
     )
