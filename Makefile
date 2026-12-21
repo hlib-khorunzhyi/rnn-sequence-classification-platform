@@ -26,7 +26,7 @@ ifeq (, m $(shell which nvidia-smi))
 	SERVICE_NAME = app-ci
 else
 	PROFILE = dev
-	CONTAINER_NAME = nn-sequence-classification-platform-dev-container
+	CONTAINER_NAME = rnn-sequence-classification-platform-dev-container
 	SERVICE_NAME = app-dev
 endif
 
