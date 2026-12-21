@@ -1,4 +1,5 @@
 import itertools
+import os
 from typing import Any
 
 import numpy as np
@@ -7,7 +8,7 @@ from matplotlib.pyplot import figure
 from torch import Tensor
 
 
-def plot_cm(confusion_matrix: Tensor, class_names: list[str]) -> Any:
+def plot_confusion_matrix(confusion_matrix: Tensor, class_names: list[str]) -> Any:
     cm = confusion_matrix.cpu().detach().numpy()
 
     figure(num=None, figsize=(16, 12), dpi=60, facecolor="w", edgecolor="k")
@@ -41,3 +42,7 @@ def plot_cm(confusion_matrix: Tensor, class_names: list[str]) -> Any:
     # mlflow.log_artifact(save_path)
     # Path(save_path).unlink()
     # plt.close()
+
+
+def get_local_rank() -> int:
+    return int(os.getenv("LOCAL_RANK", "-1"))
