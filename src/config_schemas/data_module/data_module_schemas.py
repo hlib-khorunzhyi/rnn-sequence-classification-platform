@@ -4,7 +4,7 @@ from typing import Any
 from hydra.core.config_store import ConfigStore
 from omegaconf import MISSING
 
-from src.config_schemas.data_modules import transformations_schema
+from src.config_schemas.data_module import transformations_schema
 
 
 @dataclass
