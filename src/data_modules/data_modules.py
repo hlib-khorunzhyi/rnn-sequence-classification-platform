@@ -1,12 +1,12 @@
 from collections.abc import Callable
-from typing import Any
+from typing import Any, Protocol
 
 from lightning import LightningDataModule
 from torch import Tensor
 from torch.utils.data import BatchSampler, DataLoader, Dataset, Sampler, default_collate
 from transformers import BatchEncoding
 
-from src.data_modules.datasets import TextClassificationDataset
+from src.data_modules.dastasets import TextClassificationDataset
 from src.data_modules.transformations import HuggingFaceTokenizationTransformation
 
 
@@ -48,6 +48,13 @@ class DataModule(LightningDataModule):
             drop_last=self.drop_last,
             persistent_workers=self.persistent_workers,
         )
+
+
+class PartialDataModule(Protocol):
+    def __call__(
+        self, transformation: HuggingFaceTokenizationTransformation
+    ) -> DataModule:
+        ...  # fmt: skip
 
 
 class TextClassificationDataModule(DataModule):

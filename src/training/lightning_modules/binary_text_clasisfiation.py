@@ -8,6 +8,7 @@ from torchmetrics.classification import (
 )
 from transformers import BatchEncoding
 
+from src.data_modules.transformations import Transformation
 from src.models.models import Model
 from src.training.lightning_modules.bases import (
     ParticularOptimizerType,
@@ -111,3 +112,6 @@ class BinaryTextClassificationTrainingLightningModule(TrainingLightningModule):
         confusion_matrix = self.validation_confusion_matrix()
         figure = plot_confusion_matrix(confusion_matrix, ["0", "1"])
         self.log_figure(figure, "validaion_confusion_matrix.png")
+
+    def get_transformation(self) -> Transformation:
+        return self.model.get_transformation()

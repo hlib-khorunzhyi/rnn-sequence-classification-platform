@@ -8,6 +8,7 @@ from torch import Tensor
 from torch.optim import Optimizer
 from torch.optim.lr_scheduler import LRScheduler, ReduceLROnPlateau
 
+from src.data_modules.transformations import Transformation
 from src.models.models import Model
 from src.training.loss_function import LossFunction
 from src.training.schedulers import LightningScheduler
