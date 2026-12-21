@@ -34,6 +34,10 @@ class Config:
         default_factory=data_module_schemas.TextClassificationDataModuleConfig
     )
 
+    save_last_checkpoint_every_n_train_steps: int = 500
+    seed: int = 1234
+    tasks: dict[str, base_schemas.TaskConfig] = MISSING
+
 
 def setup_config() -> None:
     dvc_config_schema.setup_config()

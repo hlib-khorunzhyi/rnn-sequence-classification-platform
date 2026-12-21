@@ -34,7 +34,7 @@ def setup_config() -> None:
     optimizer_schemas.setup_config()
     scheduler_schemas.setup_config()
 
-    cs = ConfigStore.instanse()
+    cs = ConfigStore.instance()
 
     cs.store(
         name="binary_text_classification_training_lightning_module_schema",
