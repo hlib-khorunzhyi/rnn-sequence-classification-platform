@@ -173,7 +173,7 @@ class MLPWithPooling(Adapter):
         elif pooling_method == "cls_pooler":
             self.pooler = cls_pool_tokens
         else:
-            self.ppoler = nn.Identity()
+            self.pooler = nn.Identity()
 
         self.get_output_tensor: Callable[[Any], Any]
         if output_attribute_to_use is not None:

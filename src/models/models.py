@@ -19,6 +19,7 @@ class BinaryTextClassificationModel(Model):
     def __init__(
         self, backbone: Backbone, head: Head, adapter: Adapter | None = None
     ) -> None:
+        super().__init__()
         self.backbone = backbone
         self.adapter = adapter
         self.head = head

@@ -11,9 +11,15 @@ class TransformationConfig:
 
 @dataclass
 class HuggingFaceTokenizationTranformaitonConfig(TransformationConfig):
-    _target_: str = "src.data_modules.transformation.HuggingFaceTokenization"
+    _target_: str = "src.data_modules.transformations.HuggingFaceTokenizationTransformation"
     pretrained_tokenizer_name_or_path: str = MISSING
     max_sequence_length: int = MISSING
+
+
+@dataclass
+class CustomHuggingFaceTokenizationTranformaitonConfig(HuggingFaceTokenizationTranformaitonConfig):
+    pretrained_tokenizer_name_or_path: str = "gs://hlib10908/data/processed/default_run/trained_tokenizer"
+    max_sequence_length: int = 100
 
 
 def setup_config() -> None:

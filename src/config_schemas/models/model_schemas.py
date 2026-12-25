@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from hydra.core.config_store import ConfigStore
 from omegaconf import MISSING
@@ -19,6 +19,13 @@ class BinaryTextClassificationModelConfig(ModelConfig):
     head: head_schemas.HeadConfig = MISSING
 
 
+@dataclass
+class BertTinyBinaryTextClassificationModelConfig(BinaryTextClassificationModelConfig):
+    backbone: backbone_schemas.BackboneConfig = field(default_factory=backbone_schemas.BertTinyHuggingFaceBackboneConfig)
+    adapter: adapter_schemas.AdapterConfig | None = field(default_factory=adapter_schemas.PoolerOutputAdapterConfig)
+    head: head_schemas.HeadConfig = field(default_factory=head_schemas.BinaryClassificationSigmoidHeadConfig)
+
+
 def setup_config() -> None:
     backbone_schemas.setup_config()
     adapter_schemas.setup_config()
@@ -29,4 +36,9 @@ def setup_config() -> None:
         name="binary_text_classification_model_schema",
         group="tasks/lightning_module/model",
         node=BinaryTextClassificationModelConfig,
+    )
+
+    cs.store(
+        name="test_model",
+        node=BertTinyBinaryTextClassificationModelConfig,
     )
