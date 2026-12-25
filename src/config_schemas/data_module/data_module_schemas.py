@@ -33,7 +33,9 @@ class ScrappedDataTextClassicationDataModuleConfig(TextClassificationDataModuleC
     train_df_path: str = "gs://hlib10908/data/processed/default_run/train.parquet"
     dev_df_path: str = "gs://hlib10908/data/processed/default_run/dev.parquet"
     test_df_path: str = "gs://hlib10908/data/processed/default_run/test.parquet"
-    transformation: transformations_schema.TransformationConfig = SI("${..lightning_module.model.backbone.transformation}")
+    transformation: transformations_schema.TransformationConfig = SI(
+        "${..lightning_module.model.backbone.transformation}"
+    )
 
 
 def setup_config() -> None:

@@ -21,9 +21,15 @@ class BinaryTextClassificationModelConfig(ModelConfig):
 
 @dataclass
 class BertTinyBinaryTextClassificationModelConfig(BinaryTextClassificationModelConfig):
-    backbone: backbone_schemas.BackboneConfig = field(default_factory=backbone_schemas.BertTinyHuggingFaceBackboneConfig)
-    adapter: adapter_schemas.AdapterConfig | None = field(default_factory=adapter_schemas.PoolerOutputAdapterConfig)
-    head: head_schemas.HeadConfig = field(default_factory=head_schemas.BinaryClassificationSigmoidHeadConfig)
+    backbone: backbone_schemas.BackboneConfig = field(
+        default_factory=backbone_schemas.BertTinyHuggingFaceBackboneConfig
+    )
+    adapter: adapter_schemas.AdapterConfig | None = field(
+        default_factory=adapter_schemas.PoolerOutputAdapterConfig
+    )
+    head: head_schemas.HeadConfig = field(
+        default_factory=head_schemas.BinaryClassificationSigmoidHeadConfig
+    )
 
 
 def setup_config() -> None:
